@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website pembelajaran Database untuk siswa kelas XI RPL.">
+    <title>Database Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>Database<span>Learning.</span></h2>
+
+        <nav>
+            <a href="#simulasi">SQL Playground</a>
+            <a href="#beranda">Beranda</a>
+            <a href="#materi">Materi</a>
+            <a href="#tentang">Tentang</a>
+        </nav>
+    </header>
+
+   <section class="hero" id="beranda">
+    <div class="hero-content">
+        <p class="subtitle">
+            PEMBELAJARAN REKAYASA PERANGKAT LUNAK
+        </p>
+
+        <h2>
+            Belajar Database
+            <span>Menjadi Lebih Mudah.</span>
+        </h2>
+
+        <p class="hero-description">
+            Pelajari dasar-dasar database, SQL, tabel,
+            relasi, dan pengelolaan data dalam satu website.
+        </p>
+
+        <a href="#materi" class="btn">
+            Mulai Belajar →
+        </a>
+
+        <div class="hero-info">
+            <div>
+                <strong>11</strong>
+                <span>Materi</span>
+            </div>
+            <div>
+                <strong>SQL</strong>
+                <span>Pembelajaran</span>
+            </div>
+            <div>
+                <strong>RPL</strong>
+                <span>Program Keahlian</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="database-glow"></div>
+
+        <div class="database-icon">
+            <div class="db-layer layer-one"></div>
+            <div class="db-layer layer-two"></div>
+            <div class="db-layer layer-three"></div>
+            <div class="db-layer layer-four"></div>
+        </div>
+<a href="#materi"
+   class="floating-label label-top"
+   data-target-materi="Database Management System (DBMS)">
+    <span class="status-dot"></span>
+    Database System →
+</a>
+
+<a href="#materi"
+   class="floating-label label-bottom"
+   data-target-materi="Pengenalan SQL">
+    <span>▣</span> SQL Learning →
+</a>
+    </div>
+</section>
+
+<section class="dashboard" id="dashboard">
+    <div class="dashboard-heading">
+        <h2>Dashboard Statistik</h2>
+        <p>Ringkasan aktivitas pembelajaran database.</p>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <span class="stat-icon">📚</span>
+            <h3 id="statsMaterials">0</h3>
+            <p>Total Materi</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">✅</span>
+            <h3 id="statsCompleted">0</h3>
+            <p>Materi Selesai</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">👨‍🎓</span>
+            <h3 id="statsStudents">0</h3>
+            <p>Data Siswa</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">🏆</span>
+            <h3 id="statsQuiz">0</h3>
+            <p>Nilai Kuis Terbaik</p>
+        </div>
+    </div>
+</section>
+
+    <section class="materi" id="materi">
+        <h2>Materi Pembelajaran</h2>
+
+        <p class="description">
+            Temukan dan pelajari materi Database kelas XI RPL.
+        </p>
+
+        <!-- PROGRESS BELAJAR -->
+<div class="progress-box">
+    <div class="progress-heading">
+        <div>
+            <h3>Progress Belajar</h3>
+            <p>Terus tingkatkan pemahaman database kamu!</p>
+        </div>
+
+        <div class="progress-number" id="progressPercent">
+            0%
+        </div>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="progress-footer">
+        <span id="progressCount">0 dari 11 materi selesai</span>
+        <span>Database Learning</span>
+    </div>
+</div>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari materi database..."
+            aria-label="Cari materi"
+        >
+
+        <div class="materi-container" id="materiContainer">
+            <!-- Kartu materi dibuat oleh JavaScript -->
+        </div>
+
+        <div id="detailMateri" class="detail-materi" hidden>
+            <button id="backButton" class="back-btn">
+                ← Kembali ke Materi
+            </button>
+
+            <div id="detailContent"></div>
+        </div>
+    </section>
+
+    <!-- KUIS DATABASE -->
+<section class="quiz-section" id="kuis">
+    <div class="quiz-header">
+        <p class="subtitle">UJI PEMAHAMANMU</p>
+        <h2>Kuis Database</h2>
+        <p>Uji pengetahuanmu tentang materi database yang sudah dipelajari.</p>
+    </div>
+
+    <div class="quiz-box" id="quizBox">
+        <div class="quiz-top">
+            <span id="quizNumber">Soal 1 dari 5</span>
+            <span id="quizScore">Skor: 0</span>
+        </div>
+
+        <div class="quiz-progress">
+            <div id="quizProgress"></div>
+        </div>
+
+        <h3 id="quizQuestion">Pertanyaan akan muncul di sini.</h3>
+
+        <div id="quizOptions"></div>
+
+        <p id="quizFeedback"></p>
+
+        <button id="nextQuestion" class="btn" disabled>
+            Soal Berikutnya →
+        </button>
+    </div>
+
+    <div class="quiz-result" id="quizResult" hidden>
+        <h2>Kuis Selesai!</h2>
+        <p>Nilai akhir kamu:</p>
+        <div id="finalScore">0</div>
+        <p id="resultMessage"></p>
+        <button class="btn" id="retryQuiz">Ulangi Kuis ↻</button>
+    </div>
+</section>
+
+<!-- SIMULASI SQL -->
+<section class="sql-section" id="simulasi">
+    <div class="sql-heading">
+        <p class="subtitle">PRAKTIK LANGSUNG</p>
+        <h2>SQL Playground</h2>
+        <p>Coba perintah SQL sederhana dan lihat hasilnya secara langsung.</p>
+    </div>
+
+    <div class="sql-editor">
+        <div class="editor-header">
+            <div class="editor-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span>SQL Editor — Database Learning</span>
+        </div>
+
+        <label for="sqlInput">Tulis perintah SQL:</label>
+
+        <textarea id="sqlInput" spellcheck="false">SELECT * FROM siswa;</textarea>
+
+        <div class="sql-actions">
+            <button class="btn" id="runSQL">▶ Jalankan SQL</button>
+            <button class="sql-reset" id="resetSQL">Reset</button>
+        </div>
+    </div>
+
+    <div class="sql-output">
+        <div class="output-header">
+            <span>Hasil Eksekusi</span>
+            <span id="sqlStatus">Menunggu perintah...</span>
+        </div>
+
+        <pre id="sqlResult">Hasil akan muncul di sini...</pre>
+    </div>
+
+    <div class="sql-examples">
+        <h3>Contoh Perintah</h3>
+        <button class="example-sql" data-sql="SELECT * FROM siswa;">SELECT * FROM siswa;</button>
+        <button class="example-sql" data-sql="SHOW TABLES;">SHOW TABLES;</button>
+        <button class="example-sql" data-sql="DESCRIBE siswa;">DESCRIBE siswa;</button>
+        <button class="example-sql" data-sql="SELECT nama, kelas FROM siswa;">SELECT nama, kelas FROM siswa;</button>
+    </div>
+</section>
+
+    <section class="tentang" id="tentang">
+        <h2>Tentang Website</h2>
+
+        <p>
+            Database Learning merupakan website pembelajaran
+            yang dibuat untuk membantu siswa memahami materi
+            basis data secara sederhana dan praktis.
+            Website ini dikembangkan menggunakan HTML,
+            CSS, dan JavaScript.
+        </p>
+    </section>
+
+    <footer>
+        <p>
+            © 2026 Database Learning |
+            Project Akhir Semester XI RPL
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
