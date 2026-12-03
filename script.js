@@ -889,3 +889,27 @@ tampilkanSoal();
 tampilkanDashboard();
 
 console.log("Database Learning berhasil dijalankan!");
+
+// HAMBURGER MENU
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", () => {
+        const terbuka = navMenu.classList.toggle("active");
+
+        menuToggle.setAttribute("aria-expanded", terbuka);
+        menuToggle.setAttribute(
+            "aria-label",
+            terbuka ? "Tutup menu" : "Buka menu"
+        );
+    });
+
+    navMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Buka menu");
+        });
+    });
+}
